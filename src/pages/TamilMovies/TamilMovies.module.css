@@ -1,0 +1,479 @@
+.tamilPage {
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+  text-align: left;
+}
+
+/* Cinematic Hero Header (Red & Black gradient) */
+.heroSection {
+  position: relative;
+  background-image: linear-gradient(135deg, #150204 0%, #000000 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 4rem 3rem;
+  overflow: hidden;
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.heroSection::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 5;
+  max-width: 600px;
+}
+
+.tagline {
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--border-radius-xl);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: inline-block;
+  margin-bottom: 1.25rem;
+}
+
+.heroTitle {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.heroDesc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Sections */
+.carouselSection {
+  margin-bottom: 3.5rem;
+}
+
+.sectionHeader {
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid var(--accent-color);
+  padding-left: 0.75rem;
+}
+
+/* Trending Slider Card */
+.trendingCard {
+  flex: 0 0 170px;
+  position: relative;
+  aspect-ratio: 2/3;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  transition: var(--transition-smooth);
+}
+
+.trendingCard:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 24px rgba(229, 9, 20, 0.2);
+}
+
+.trendingPoster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.trendingCard:hover .trendingPoster {
+  transform: scale(1.08);
+}
+
+.trendingOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 25%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.trendingCard:hover .trendingOverlay {
+  opacity: 1;
+}
+
+.trendingTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trendingMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.starIcon {
+  color: var(--accent-orange);
+  fill: var(--accent-orange);
+}
+
+/* Discover & Filters */
+.discoverSection {
+  margin-bottom: 4rem;
+}
+
+.filterPanel {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.searchBox {
+  width: 100%;
+}
+
+.filtersRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+.filterItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filterItem label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.selectInput {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  width: 100%;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.selectInput:focus {
+  border-color: var(--accent-color);
+}
+
+/* Detailed Netflix/Letterboxd Card Grid */
+.detailedGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detailCard {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.detailCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 24px rgba(229, 9, 20, 0.15);
+}
+
+/* Left side Poster */
+.cardPosterContainer {
+  position: relative;
+  width: 200px;
+  flex-shrink: 0;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.cardPoster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.detailCard:hover .cardPoster {
+  transform: scale(1.05);
+}
+
+.posterHoverPlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+.cardPosterContainer:hover .posterHoverPlay {
+  opacity: 1;
+}
+
+.playIconButton {
+  background: var(--accent-color);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.playIconButton:hover {
+  transform: scale(1.1);
+  background: var(--accent-color-hover);
+}
+
+/* Right side details */
+.cardInfo {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+  text-align: left;
+  overflow: hidden;
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.movieTitle {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.ratingBox {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cardMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.metaBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.genreChipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.genreLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(229, 9, 20, 0.1);
+  border: 1px solid rgba(229, 9, 20, 0.2);
+  color: var(--accent-color);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--border-radius-sm);
+  text-transform: uppercase;
+}
+
+.synopsisSnippet {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.creditsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 0.75rem;
+}
+
+.creditsRow strong {
+  color: #fff;
+}
+
+/* Card Action buttons row */
+.cardActionsRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1rem;
+}
+
+.watchTrailerBtn {
+  background: var(--accent-color);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: var(--transition-smooth);
+}
+
+.watchTrailerBtn:hover {
+  background: var(--accent-color-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+.iconActionButton {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.iconActionButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: var(--text-muted);
+}
+
+.iconActionButton.activeFav {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  background: rgba(229, 9, 20, 0.1);
+}
+
+/* Empty State */
+.emptyState {
+  background: var(--surface-color);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 4rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.resetButton {
+  background: var(--accent-color);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--border-radius-md);
+}
+
+/* Mobile Stacking */
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 3rem 1.5rem;
+  }
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  .detailCard {
+    flex-direction: column;
+  }
+  .cardPosterContainer {
+    width: 100%;
+    aspect-ratio: 16/10;
+  }
+  .cardInfo {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,35 @@
+.starsContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.starButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.starButton.interactive {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.starButton.interactive:hover {
+  transform: scale(1.15);
+}
+
+.starIcon {
+  transition: fill 0.15s ease, color 0.15s ease;
+}
+
+.starIcon.filled {
+  color: var(--accent-orange);
+  fill: var(--accent-orange);
+}
+
+.starIcon.empty {
+  color: var(--text-muted);
+  fill: transparent;
+}

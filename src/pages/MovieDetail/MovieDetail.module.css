@@ -1,0 +1,526 @@
+.detailPage {
+  position: relative;
+  text-align: left;
+  padding-bottom: 5rem;
+}
+
+/* Backdrop */
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 380px;
+  background-size: cover;
+  background-position: center 25%;
+  z-index: 1;
+}
+
+.backdropOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-color) 0%, rgba(20, 24, 28, 0.4) 100%);
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3.5rem;
+  margin-top: 150px;
+}
+
+/* Left Column */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.posterWrapper {
+  position: relative;
+  aspect-ratio: 2/3;
+  width: 100%;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-color);
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trailerPlayOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 24, 28, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  font-weight: 700;
+  color: #fff;
+  transition: var(--transition-fast);
+  z-index: 15;
+}
+
+.posterWrapper:hover .trailerPlayOverlay {
+  opacity: 1;
+}
+
+/* User Action Panel */
+.actionPanel {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+  text-align: left;
+  width: 100%;
+}
+
+.actionItem:hover {
+  background: var(--surface-color-hover);
+  color: var(--text-primary);
+}
+
+.actionItem.activeAction {
+  background: rgba(0, 224, 84, 0.1);
+  color: var(--accent-color);
+}
+
+.heartFilled {
+  fill: var(--accent-color);
+}
+
+.quickSpecs {
+  display: flex;
+  justify-content: space-around;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.specItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Right Column */
+.rightColumn {
+  padding-top: 160px; /* Offset backdrop overlay spacing */
+}
+
+.headerInfo {
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.year {
+  font-weight: 700;
+}
+
+.director {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ratingSummary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ratingNumber {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.genreList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.genreChip {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: var(--border-radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition-fast);
+}
+
+.genreChip:hover {
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.synopsis {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Cast List */
+.castList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.castCard {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.castAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.castNames {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+.actorName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.characterName {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Review Form */
+.reviewForm {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formRatingRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.textareaWrapper {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.5rem;
+  background: var(--bg-color);
+  transition: var(--transition-fast);
+}
+
+.textareaWrapper:focus-within {
+  border-color: var(--accent-color);
+}
+
+.textarea {
+  width: 100%;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: transparent;
+  resize: vertical;
+}
+
+.submitReviewButton {
+  background: var(--accent-color);
+  color: #14181c;
+  align-self: flex-start;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: var(--transition-smooth);
+}
+
+.submitReviewButton:hover {
+  background: var(--accent-color-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 224, 84, 0.2);
+}
+
+/* Prompt Banner */
+.loginPrompt {
+  background: var(--surface-color);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.promptIcon {
+  color: var(--accent-blue);
+}
+
+.loginLink {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.loginLink:hover {
+  text-decoration: underline;
+}
+
+/* Reviews List Header */
+.reviewsListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.reviewsListHeader .sectionTitle {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sortControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.sortButton {
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition-fast);
+}
+
+.sortButton:hover {
+  color: var(--text-primary);
+}
+
+.sortButton.activeSort {
+  color: var(--accent-color);
+}
+
+.reviewsFeed {
+  display: flex;
+  flex-direction: column;
+}
+
+.noReviews {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.noReviews p {
+  max-width: 320px;
+  font-size: 0.9rem;
+}
+
+/* Not Found Screen */
+.notFound {
+  padding: 6rem 2rem;
+  text-align: center;
+}
+
+.notFound h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.notFound p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.backButton {
+  background: var(--accent-color);
+  color: #14181c;
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  font-weight: 700;
+  display: inline-block;
+}
+
+/* Similar Movies Grid */
+.similarMoviesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.similarMovieCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: var(--transition-fast);
+}
+
+.similarMovieCard:hover {
+  transform: translateY(-4px);
+}
+
+.similarMoviePoster {
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-fast);
+}
+
+.similarMovieCard:hover .similarMoviePoster {
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 16px rgba(229, 9, 20, 0.25);
+}
+
+.similarMovieTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+}
+
+@media (max-width: 992px) {
+  .contentWrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .leftColumn {
+    align-items: center;
+  }
+  .posterWrapper {
+    max-width: 280px;
+  }
+  .actionPanel {
+    width: 100%;
+    max-width: 280px;
+  }
+  .quickSpecs {
+    width: 100%;
+    max-width: 280px;
+  }
+  .rightColumn {
+    padding-top: 0;
+  }
+  .title {
+    font-size: 2.2rem;
+  }
+  .castList {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
